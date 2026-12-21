@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f13">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="德州教练">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <title>德州教练 · 3人桌训练</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // 通过网址打开时才挂载 manifest（直接双击 file:// 打开时浏览器会报跨域错误）
+    if (/^https?:$/.test(location.protocol)) {
+      var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">♠ 德州教练 <span>3 人桌训练</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-view="table" class="active">牌桌</button>
+      <button data-view="history">复盘记录</button>
+      <button data-view="leaks">弱点分析</button>
+      <button data-view="settings">设置</button>
+    </nav>
+    <div class="session-info" id="sessionInfo"></div>
+  </header>
+
+  <main>
+    <section id="view-table" class="view active">
+      <div class="table-area">
+        <div class="felt" id="felt">
+          <div class="seat" id="seat-1"></div>
+          <div class="seat" id="seat-2"></div>
+          <div class="center">
+            <div class="pot" id="pot"></div>
+            <div class="board" id="board"></div>
+            <div class="result" id="resultBanner"></div>
+          </div>
+          <div class="seat hero" id="seat-0"></div>
+        </div>
+
+        <div class="controls" id="controls">
+          <div class="hint-box" id="hintBox" hidden></div>
+          <div class="start-row" id="startRow">
+            <button class="btn primary big" id="btnStart">开始发牌</button>
+            <p class="muted">你会和两个电脑对手打 3 人桌（100bb 现金局）。每手牌结束后，教练会逐个点评你的决策。</p>
+          </div>
+          <div class="action-row" id="actionRow" hidden>
+            <button id="btnFold" class="btn fold">弃牌 <kbd>F</kbd></button>
+            <button id="btnCall" class="btn call">过牌 <kbd>C</kbd></button>
+            <button id="btnRaise" class="btn raise">加注 <kbd>R</kbd></button>
+            <button id="btnHint" class="btn hint-btn">💡 教练建议 <kbd>H</kbd></button>
+          </div>
+          <div class="raise-row" id="raiseRow" hidden>
+            <div class="presets" id="presets"></div>
+            <input type="range" id="raiseSlider">
+            <label class="raise-input"><input type="number" id="raiseInput" step="0.5" min="0"> bb</label>
+          </div>
+          <div class="next-row" id="nextRow" hidden>
+            <button id="btnNext" class="btn primary">下一手 <kbd>空格</kbd></button>
+            <button id="btnDetail" class="btn">📋 详细复盘 <kbd>D</kbd></button>
+          </div>
+          <div class="waiting" id="waiting" hidden>对手思考中…</div>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="panel">
+          <h3>本手复盘</h3>
+          <div id="reviewSummary" class="review-summary">
+            <p class="muted">打完一手牌后，这里会显示你每个决策的评价和建议。</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>行动记录</h3>
+          <div id="log" class="log"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="page">
+        <div class="page-head">
+          <h2>复盘记录</h2>
+          <label class="check"><input type="checkbox" id="onlyMistakes"> 只看有失误的手牌</label>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <section id="view-leaks" class="view">
+      <div class="page" id="leaksContent"></div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="page">
+        <h2>设置</h2>
+        <form id="settingsForm" class="settings"></form>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" title="关闭 (Esc)">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+  <script src="js/cards.js"></script>
+  <script src="js/evaluator.js"></script>
+  <script src="js/ranges.js"></script>
+  <script src="js/equity.js"></script>
+  <script src="js/rangeTracker.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/bots.js"></script>
+  <script src="js/coach.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "poker-coach",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地 3 人桌德州扑克训练 + 教练复盘 + 弱点分析（纯前端，无依赖）",
+  "scripts": {
+    "test": "node tools/stamp-sw.js && node tests/unit.test.js && node tests/sim.test.js 300",
+    "browser-check": "node tools/browser-check.js /tmp/poker-shots 20",
+    "serve": "node tools/serve.js",
+    "ipad-check": "node tools/ipad-check.js",
+    "stamp": "node tools/stamp-sw.js"
+  }
+}

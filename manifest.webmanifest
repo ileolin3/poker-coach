@@ -1,0 +1,16 @@
+{
+  "name": "德州教练 · 3人桌训练",
+  "short_name": "德州教练",
+  "description": "和两个电脑对手打 3 人桌，每手牌后教练复盘并分析你的弱点",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1419",
+  "theme_color": "#0b0f13",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
