@@ -27,9 +27,19 @@ open ~/poker-coach/index.html
 
 这种方式每次玩都需要 Mac 开着、`npm run serve` 在运行。第一次运行时，如果 macOS 问是否允许 node 接受传入连接，请点允许。
 
-**方式二：部署到 HTTPS 静态网站（如 GitHub Pages）**
+**方式二：GitHub Pages（推荐，已部署）**
 
-部署后在 iPad 的 Safari 里打开一次，选「添加到主屏幕」。之后它就像一个独立 App：全屏运行、断网也能玩，不需要 Mac。离线功能靠 `sw.js`（Service Worker）实现，只在 https 或 localhost 下生效。
+网址：<https://ileolin3.github.io/poker-coach/>
+
+在 iPad 的 Safari 里打开这个网址，点分享按钮，选「添加到主屏幕」。之后从主屏幕图标打开，它就像一个独立 App：全屏运行，断网也能玩，不需要 Mac。离线功能靠 `sw.js`（Service Worker）实现，只在 https 或 localhost 下生效。
+
+以后改了代码，这样更新网站：
+
+```bash
+cd ~/poker-coach && npm test && git add -A && git commit -m "更新说明" && git push
+```
+
+GitHub Pages 大约一分钟后更新。iPad 上的应用联网打开时会在后台下载新版本，再次打开时生效。手牌记录不受影响。
 
 **关于记录**
 

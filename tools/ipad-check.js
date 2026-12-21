@@ -18,7 +18,9 @@ const DEVICES = [
   { name: 'portrait-744', width: 744, height: 1060, landscape: false },  // iPad mini 竖屏
 ];
 
-const server = spawn(process.execPath, [path.join(__dirname, 'serve.js')], { env: { ...process.env, PORT: String(HTTP_PORT) }, stdio: 'ignore' });
+// 设置环境变量 URL 时直接测线上网址（如 GitHub Pages），否则启动本地服务器
+const TARGET = process.env.URL || `http://localhost:${HTTP_PORT}/`;
+const server = process.env.URL ? { kill() {} } : spawn(process.execPath, [path.join(__dirname, 'serve.js')], { env: { ...process.env, PORT: String(HTTP_PORT) }, stdio: 'ignore' });
 const prof = fs.mkdtempSync('/tmp/pc-ipad-');
 const chrome = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${CDP_PORT}`, `--user-data-dir=${prof}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -71,7 +73,7 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
   await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await send('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (iPad; CPU OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
   await setDevice(DEVICES[0]);
-  await send('Page.navigate', { url: `http://localhost:${HTTP_PORT}/` });
+  await send('Page.navigate', { url: TARGET });
   await sleep(1000);
   await evalJS(`localStorage.clear(); localStorage.setItem('pokerCoach.settings.v1', JSON.stringify({speed:120, bots:[{name:'阿杰',style:'lag'},{name:'小雨',style:'station'}]})); location.reload(); 1`);
   await sleep(1200);
@@ -179,7 +181,7 @@ const check = (ok, msg) => { if (!ok) problems.push(msg); };
   await shot('offline-reload');
   console.log('offline:', JSON.stringify(off), 'deal ok:', offPlay);
 
-  const realErrors = errors.filter((e) => !/ERR_INTERNET_DISCONNECTED|net::ERR_/.test(e));
+  const realErrors = errors.filter((e) => !/ERR_INTERNET_DISCONNECTED|net::ERR_|favicon/.test(e));
   console.log('hands played', played);
   console.log('errors', realErrors.length ? realErrors : 'none');
   console.log('problems', problems.length ? problems : 'none');
